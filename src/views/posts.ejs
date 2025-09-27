@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media - Posts</title>
+  <!-- Importar Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <!-- Iconos de Google -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="grey lighten-4">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-wrapper teal">
+      <a href="/" class="brand-logo center">Social Media</a>
+      <ul class="right">
+        <li><a href="/posts/create" class="waves-effect waves-light btn">Crear Post</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h4 class="center-align">Todos los Posts</h4>
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="card-panel green lighten-4 green-text text-darken-4">
+        <i class="material-icons left">check_circle</i>
+        <%= success %>
+      </div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="card-panel red lighten-4 red-text text-darken-4">
+        <i class="material-icons left">error</i>
+        <%= error %>
+      </div>
+    <% } %>
+
+    <div class="row">
+      <div class="col s12">
+        <a href="/posts/create" class="btn-large waves-effect waves-light teal">
+          <i class="material-icons left">add</i>Crear Nuevo Post
+        </a>
+      </div>
+    </div>
+    <div class="row">
+      <% if (posts && posts.length > 0) { %>
+        <% posts.forEach(post => { %>
+          <div class="col s12 m6 l4">
+            <div class="card">
+              <% if (post.imageUrl) { %>
+                <div class="card-image">
+                  <img src="<%= post.imageUrl %>" alt="Imagen del post">
+                </div>
+              <% } %>
+              <div class="card-content">
+                <span class="card-title"><%= post.title %></span>
+                <p><%= post.content %></p>
+                <% if (post.hashtags && post.hashtags.length > 0) { %>
+                  <p>
+                    <strong>Hashtags:</strong>  
+                    <% post.hashtags.forEach(tag => { %>
+                      <span class="chip">#<%= tag %></span>
+                    <% }); %>
+                  </p>
+                <% } %>
+                <p class="grey-text text-darken-1">
+                  <small>
+                    <i class="material-icons tiny">schedule</i>
+                    Creado: <%= new Date(post.createdAt).toLocaleDateString() %>
+                    <% if (post.updatedAt) { %>
+                      <br>
+                      <i class="material-icons tiny">edit</i>
+                      Actualizado: <%= new Date(post.updatedAt).toLocaleDateString() %>
+                    <% } %>
+                  </small>
+                </p>
+              </div>
+              <div class="card-action">
+                <div class="right">
+                  <a href="/posts/<%= post._id %>/edit" class="btn-flat" title="Editar post">
+                    <i class="material-icons teal-text">edit</i>
+                  </a>
+                  <form action="/posts/<%= post._id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-flat" title="Eliminar post" 
+                            onclick="return confirm('¿Estás seguro de que quieres eliminar este post?')">
+                      <i class="material-icons red-text">delete</i>
+                    </button>
+                  </form>
+                </div>
+                <span>
+                  <strong>Autor:</strong> 
+                  <% if (post.user && post.user.name) { %>
+                    <%= post.user.name %> <%= post.user.lastName %>
+                  <% } else { %>
+                    Usuario desconocido
+                  <% } %>
+                </span>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="col s12">
+          <div class="card-panel center-align">
+            <h5>No hay posts disponibles</h5>
+            <p>Crea tu primer post para comenzar</p>
+            <a href="/posts/create" class="btn waves-effect waves-light teal">
+              <i class="material-icons left">add</i>Crear Post
+            </a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

@@ -4,6 +4,9 @@ class UserRepository {
     async create(user) {
         return await User.create(user);
     }
+    async update(userId, postData){
+        return await User.findByIdAndUpdate(userId, postData, {new: true, runValidators: true})
+    }
 
     async findAll() {
         return await User.find();
