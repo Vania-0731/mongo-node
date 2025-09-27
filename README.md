@@ -27,7 +27,7 @@ Una aplicación web desarrollada en Node.js con Express y MongoDB que permite ge
 
 1. **Clonar el repositorio**
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/Vania-0731/mongo-node
    cd mongo-node
    ```
 
